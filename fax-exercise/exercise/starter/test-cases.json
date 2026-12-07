@@ -1,0 +1,155 @@
+{
+  "patients": [
+    { "id": "p001", "firstName": "Margaret", "lastName": "Chen",     "dob": "1942-03-14", "sex": "female", "community": "Sunrise Palo Alto",   "zipCode": "94301", "phone": "6505550142" },
+    { "id": "p002", "firstName": "Robert",   "lastName": "Kowalski", "dob": "1938-11-08", "sex": "male",   "community": "Sunrise Palo Alto",   "zipCode": "94301", "phone": "6505550203" },
+    { "id": "p003", "firstName": "Katherine","lastName": "Park",     "dob": "1940-05-19", "sex": "female", "community": "Oakwood Gardens",     "zipCode": "95014", "phone": "4085550311" },
+    { "id": "p004", "firstName": "James",    "lastName": "O'Brien",  "dob": "1945-07-22", "sex": "male",   "community": "Willow Creek Village","zipCode": "94040", "phone": "6505550419" },
+    { "id": "p005a","firstName": "William",  "lastName": "Johnson",  "dob": "1941-09-15", "sex": "male",   "community": "Cedar Grove",         "zipCode": "95116", "phone": "4085550522" },
+    { "id": "p005b","firstName": "William",  "lastName": "Johnson",  "dob": "1950-04-30", "sex": "male",   "community": "Cedar Grove",         "zipCode": "95116", "phone": "4085550528" },
+    { "id": "p006", "firstName": "Dorothy",  "lastName": "Albright", "dob": "1935-06-30", "sex": "female", "community": "Willow Creek Village","zipCode": "94040", "phone": "6505550633" },
+    { "id": "p007", "firstName": "Harold",   "lastName": "Vance",    "dob": "1939-02-14", "sex": "male",   "community": "Willow Creek Village","zipCode": "94040", "phone": "6505550744" },
+    { "id": "p008", "firstName": "Eleanor",  "lastName": "Rogers",   "dob": "1944-07-12", "sex": "female", "community": "Oakwood Gardens",     "zipCode": "95014", "phone": "4085550855" },
+    { "id": "p009", "firstName": "Patricia", "lastName": "Williams", "dob": "1944-08-04", "sex": "female", "community": "Sunrise Palo Alto",   "zipCode": "94301", "phone": "6505550966" }
+  ],
+
+  "testCases": [
+    {
+      "name": "01-clean-exact-match",
+      "category": "clean",
+      "fax": { "patientName": "Margaret Chen", "dob": "1942-03-14", "gender": "F", "community": "Sunrise Palo Alto", "zipCode": "94301", "phone": "6505550142" },
+      "expected": { "outcome": "match", "patientId": "p001" }
+    },
+    {
+      "name": "02-clean-exact-match",
+      "category": "clean",
+      "fax": { "patientName": "Harold Vance", "dob": "1939-02-14", "gender": "M", "community": "Willow Creek Village", "zipCode": "94040", "phone": "6505550744" },
+      "expected": { "outcome": "match", "patientId": "p007" }
+    },
+    {
+      "name": "03-clean-name-dob-only",
+      "category": "clean",
+      "fax": { "patientName": "Dorothy Albright", "dob": "1935-06-30", "gender": null, "community": null, "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p006" }
+    },
+    {
+      "name": "04-clean-standard",
+      "category": "clean",
+      "fax": { "patientName": "Eleanor Rogers", "dob": "1944-07-12", "gender": "F", "community": "Oakwood Gardens", "zipCode": "95014", "phone": null },
+      "expected": { "outcome": "match", "patientId": "p008" }
+    },
+    {
+      "name": "05-clean-patricia-williams",
+      "category": "clean",
+      "fax": { "patientName": "Patricia Williams", "dob": "1944-08-04", "gender": "F", "community": "Sunrise Palo Alto", "zipCode": "94301", "phone": null },
+      "expected": { "outcome": "match", "patientId": "p009" },
+      "notes": "Trap: Patricia Williams is ALSO the name of a common referring PCP in other faxes. The patient has a distinct DOB."
+    },
+
+    {
+      "name": "06-typo-katherne",
+      "category": "typo",
+      "fax": { "patientName": "Katherne Park", "dob": "1940-05-19", "gender": "F", "community": "Oakwood Gardens", "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p003" },
+      "notes": "'Katherne' is an OCR/typo of 'Katherine'. DOB and community confirm the match."
+    },
+    {
+      "name": "07-typo-albrite",
+      "category": "typo",
+      "fax": { "patientName": "Dorothy Albrite", "dob": "1935-06-30", "gender": "F", "community": null, "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p006" }
+    },
+
+    {
+      "name": "08-nickname-bob",
+      "category": "nickname",
+      "fax": { "patientName": "Bob Kowalski", "dob": "1938-11-08", "gender": "M", "community": "Sunrise Palo Alto", "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p002" },
+      "notes": "Bob → Robert. Nickname is not a typo — string-similarity will NOT bridge this. DOB and community should carry it."
+    },
+
+    {
+      "name": "09-reversed-name-order",
+      "category": "format",
+      "fax": { "patientName": "Chen, Margaret", "dob": "1942-03-14", "gender": "F", "community": null, "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p001" }
+    },
+    {
+      "name": "10-two-digit-year",
+      "category": "format",
+      "fax": { "patientName": "CHEN, MARGARET L", "dob": "1942-03-14", "gender": "F", "community": null, "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p001" },
+      "notes": "ALL CAPS + middle initial + reversed order. The extractor has already canonicalized the DOB — the matcher handles the name."
+    },
+    {
+      "name": "11-apostrophe-obrien",
+      "category": "format",
+      "fax": { "patientName": "James O'Brien", "dob": "1945-07-22", "gender": "M", "community": "Willow Creek Village", "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p004" }
+    },
+
+    {
+      "name": "12-shared-name-older",
+      "category": "disambiguation",
+      "fax": { "patientName": "William Johnson", "dob": "1941-09-15", "gender": "M", "community": "Cedar Grove", "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p005a" },
+      "notes": "Two William Johnsons — DOB disambiguates."
+    },
+    {
+      "name": "13-shared-name-younger",
+      "category": "disambiguation",
+      "fax": { "patientName": "William Johnson", "dob": "1950-04-30", "gender": "M", "community": "Cedar Grove", "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p005b" }
+    },
+    {
+      "name": "14-shared-name-no-dob",
+      "category": "disambiguation",
+      "fax": { "patientName": "William Johnson", "dob": null, "gender": "M", "community": "Cedar Grove", "zipCode": null, "phone": null },
+      "expected": { "outcome": "ambiguous" },
+      "notes": "Same name, no DOB to disambiguate. Must NOT auto-match. Should surface both as candidates OR route to exception."
+    },
+
+    {
+      "name": "15-partial-dob",
+      "category": "partial",
+      "fax": { "patientName": "Eleanor Rogers", "dob": "1944-07", "gender": "F", "community": null, "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p008" },
+      "notes": "Partial DOB (year + month). Only one Eleanor Rogers in DB, so the match should still happen."
+    },
+    {
+      "name": "16-year-only-dob-unique-name",
+      "category": "partial",
+      "fax": { "patientName": "Harold Vance", "dob": "1939", "gender": "M", "community": "Willow Creek Village", "zipCode": null, "phone": null },
+      "expected": { "outcome": "match", "patientId": "p007" }
+    },
+
+    {
+      "name": "17-unknown-patient",
+      "category": "not-in-db",
+      "fax": { "patientName": "Frances Kowalczyk", "dob": "1933-04-12", "gender": "F", "community": "Sunny Acres", "zipCode": "90210", "phone": "3105558888" },
+      "expected": { "outcome": "no_match" },
+      "notes": "Patient not in DB. Must NOT force a weak match."
+    },
+    {
+      "name": "18-near-miss-similar-name",
+      "category": "not-in-db",
+      "fax": { "patientName": "Margaret Cheng", "dob": "1952-03-14", "gender": "F", "community": "Willow Creek Village", "zipCode": null, "phone": null },
+      "expected": { "outcome": "no_match" },
+      "notes": "Trap: 'Cheng' not 'Chen', DOB 1952 not 1942. A naive matcher will grab Margaret Chen based on name similarity. DOB mismatch must prevent it."
+    },
+
+    {
+      "name": "19-very-sparse-input",
+      "category": "sparse",
+      "fax": { "patientName": "??? Rogers", "dob": "1944-07", "gender": null, "community": null, "zipCode": null, "phone": null },
+      "expected": { "outcome": "match_or_ambiguous", "patientId": "p008" },
+      "notes": "Very sparse but the partial DOB + 'Rogers' is enough to identify Eleanor Rogers. Accepting either confident-match or ambiguous-candidate here."
+    },
+    {
+      "name": "20-no-identifying-info",
+      "category": "sparse",
+      "fax": { "patientName": null, "dob": null, "gender": null, "community": "Willow Creek Village", "zipCode": "94040", "phone": null },
+      "expected": { "outcome": "no_match" },
+      "notes": "Only community + ZIP. Three patients share this community — cannot confidently identify."
+    }
+  ]
+}

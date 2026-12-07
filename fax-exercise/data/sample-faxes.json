@@ -1,0 +1,142 @@
+[
+  {
+    "id": "fax-001",
+    "senderName": "Quest Diagnostics",
+    "senderNumber": "8005551201",
+    "parsedText": "QUEST DIAGNOSTICS LABORATORY REPORT\n\nPatient Name: Margaret Chen\nDOB: 03/14/1942\nSex: F\n\nOrdering Physician: Dr. Patricia Williams\nCollection Date: 04/08/2026\n\nCBC WITH DIFFERENTIAL\nHemoglobin: 11.2 L (12.0-16.0)\nHematocrit: 34.1 L (36.0-46.0)\nWBC: 6.8 (4.0-11.0)\nPlatelets: 189 (150-400)\n\nCOMPREHENSIVE METABOLIC PANEL\nGlucose: 112 H (70-99)\nCreatinine: 0.9 (0.6-1.2)\nBUN: 18 (7-20)\n\nPatient Address: 1842 Cedar Grove Lane, Palo Alto CA 94301\nPatient Phone: (650) 555-0142",
+    "_notes": "Clean case: exact name + DOB + phone + ZIP all match Patient margaret-chen"
+  },
+  {
+    "id": "fax-002",
+    "senderName": "Sunrise Senior Living — Palo Alto",
+    "senderNumber": "6505552301",
+    "parsedText": "SUNRISE SENIOR LIVING\nMonthly Weight Check-In\n\nResident: Robert Kowalski\nDate of Birth: 11/08/1938\nCommunity: Sunrise Palo Alto\n\nMonth: March 2026\nWeight on 03/02: 168 lbs\nWeight on 03/16: 166 lbs\nWeight on 03/30: 165 lbs\n\nNo significant changes. Resident eating well, ambulatory.\n\nCompleted by: J. Martinez, Community Nurse",
+    "_notes": "Clean informational. Patient robert-kowalski. Nickname: candidate is also indexed as 'Bob Kowalski'."
+  },
+  {
+    "id": "fax-003",
+    "senderName": "Stanford Medical Center",
+    "senderNumber": "6505552801",
+    "parsedText": "STANFORD HEALTH CARE — CARDIOLOGY\nConsultation Note\n\nPatient: CHEN, MARGARET L\nDOB: 3/14/42\nMRN: 448293\n\nReferring: Williams, Patricia MD\nConsulting: Dr. Anil Gupta, Cardiology\n\nCHIEF COMPLAINT: Fatigue, mild SOB on exertion.\n\nASSESSMENT: 84yo F with h/o HTN, mild diastolic dysfunction on recent echo. Symptoms likely multifactorial. Consider optimizing volume status. Will follow up in 6 weeks.\n\nPlan: Continue current regimen. Patient to return 5/20/26.",
+    "_notes": "Reversed name (LAST, FIRST). 2-digit year DOB. Should match margaret-chen (already seen in fax-001)."
+  },
+  {
+    "id": "fax-004",
+    "senderName": "CVS Specialty Pharmacy",
+    "senderNumber": "8885551502",
+    "parsedText": "CVS SPECIALTY PHARMACY — PRIOR AUTHORIZATION REQUEST\n\n***URGENT — RESPONSE REQUIRED WITHIN 72 HOURS***\n\nPatient: James O'Brien\nDOB: 07/22/1945\n\nMedication: Dupixent 300mg/2mL injection\nDiagnosis: Atopic dermatitis (L20.89)\nPrescriber: Dr. Patricia Williams\n\nInsurance has denied initial claim. Requesting physician notes supporting medical necessity and prior treatment failures (topical steroids, tacrolimus).\n\nPlease fax response to 888-555-1502.",
+    "_notes": "Urgent prior auth. O'Brien has an apostrophe — canonicalizer strips it. Should match james-obrien."
+  },
+  {
+    "id": "fax-005",
+    "senderName": "Oakwood Gardens",
+    "senderNumber": "4085554401",
+    "parsedText": "OAKWOOD GARDENS ASSISTED LIVING\nChange in Condition Report\n\nResident: Katherne Park\nDOB: 05/19/1940\nRoom: 214\n\nDate: 04/10/2026\nTime: 14:20\n\nResident reported dizziness on standing this AM. BP taken: 118/72 sitting, 95/55 standing. HR 78. No fall. Alert and oriented x3. Will monitor and notify PCP.\n\nCompleted by: R. Nguyen, LVN",
+    "_notes": "Typo: 'Katherne' vs 'Katherine'. Also this community is 'Oakwood Gardens' — patient's community may be stored slightly differently."
+  },
+  {
+    "id": "fax-006",
+    "senderName": "LabCorp",
+    "senderNumber": "8005550901",
+    "parsedText": "LabCorp Laboratory Results\n\nPatient: JOHNSON, WILLIAM\nDOB: 09-15-1941\nAccession: 7748291\n\nOrdering Provider: Williams, P.\n\nTSH: 4.82 (0.45-4.50) H\nFree T4: 1.1 (0.8-1.8)\n\nNote: Two patients named William Johnson are on file in the EHR with different DOBs.",
+    "_notes": "Multi-patient: two William Johnsons in the patient DB with different DOBs. DOB should disambiguate."
+  },
+  {
+    "id": "fax-007",
+    "senderName": "Bay Area Imaging",
+    "senderNumber": "4155554701",
+    "parsedText": "BAY AREA IMAGING CENTER\nRadiology Report\n\nPatient: Dorothy Albright\nDOB: 06/30/1935\nExam: CT Abdomen/Pelvis with contrast\nDate of Exam: 04/11/2026\n\nINDICATION: Abdominal pain, weight loss\n\nFINDINGS: Heterogeneous 3.2cm mass in the pancreatic body. Regional lymphadenopathy. Findings concerning for pancreatic malignancy.\n\nIMPRESSION: Suspicious pancreatic mass — URGENT clinical correlation recommended.\n\nDr. Marcus Chen, Radiologist",
+    "_notes": "Urgent by content (not by keyword explicitly). Patient dorothy-albright."
+  },
+  {
+    "id": "fax-008",
+    "senderName": "Memorial Hospital",
+    "senderNumber": "4085556601",
+    "parsedText": "MEMORIAL HOSPITAL — DISCHARGE SUMMARY\n\nPatient: Harold Vance\nDOB: 1939-02-14\nMRN: 223148\n\nAdmission: 04/03/2026\nDischarge: 04/09/2026\n\nADMISSION DIAGNOSIS: CHF exacerbation\nDISCHARGE DIAGNOSIS: CHF exacerbation, resolved\n\nHOSPITAL COURSE: Patient admitted with SOB and bilateral lower extremity edema. Diuresed with IV furosemide. Discharged on increased oral dose. Follow-up with PCP within 7 days.\n\nDischarging Physician: Dr. Rebecca Stone",
+    "_notes": "Discharge summary (maps to referral category or hospital report). Includes 7-day follow-up directive — PCC action."
+  },
+  {
+    "id": "fax-009",
+    "senderName": "Dr. Anil Gupta, Cardiology",
+    "senderNumber": "6505552801",
+    "parsedText": "From the office of Dr. Anil Gupta\n\nPatient: Bob Kowalski\nDOB: 11/08/1938\n\nThis is to confirm the patient's follow-up visit on 05/15/2026. No changes to current medications at this time.\n\n—Dr. Gupta's office",
+    "_notes": "Nickname case: 'Bob' → 'Robert'. Same patient as fax-002 (robert-kowalski)."
+  },
+  {
+    "id": "fax-010",
+    "senderName": "Cedar Grove Pharmacy",
+    "senderNumber": "6505553301",
+    "parsedText": "Cedar Grove Pharmacy\nMedication Refill Request\n\nPatient: Margaret Chen\nDOB: 03/14/42\n\nMedication: Lisinopril 10mg\nDirections: 1 tablet daily\nLast fill: 03/12/2026\n\nPlease authorize refill — 90 day supply.\n\nPharmacist: L. Tran, PharmD",
+    "_notes": "Margaret Chen again — prior sender association (Cedar Grove) not present on this one, but sender has not been seen before for this patient. Tests prior-sender-bonus logic (none should apply)."
+  },
+  {
+    "id": "fax-011",
+    "senderName": "Unknown (handwritten header)",
+    "senderNumber": null,
+    "parsedText": "[header illegible]\n\nPatient: ??? Rogers\nDOB: 07/1944\n\n[page 1 of 3 — image quality poor]\n\nReferring: unclear\n\nRe: follow-up needed.",
+    "_notes": "Poor OCR, partial DOB (month+year), partial name. Best the system should do is return the fax as an exception."
+  },
+  {
+    "id": "fax-012",
+    "senderName": "Pacific Physical Therapy",
+    "senderNumber": "6505558801",
+    "parsedText": "PACIFIC PHYSICAL THERAPY\n\nPatient: Margaret Cheng\nDOB: 03/14/1952\n\nReferral received. Will schedule initial evaluation for gait training and balance. Patient lives at Willow Creek Village.\n\n—Jen Foster, PT",
+    "_notes": "Trap: 'Margaret Cheng' (not Chen), DOB 1952 (not 1942). Similar name but DIFFERENT patient — not in DB. A naive matcher will match to margaret-chen because of name similarity; the DOB weight should prevent it."
+  },
+  {
+    "id": "fax-013",
+    "senderName": "City Emergency Department",
+    "senderNumber": "4085557701",
+    "parsedText": "CITY EMERGENCY DEPARTMENT — ER Visit Summary\n\nPatient: Dorothy Albright\nDOB: 6/30/35\nGender: F\nMRN: 998823\n\nVisit Date: 04/12/2026\nChief Complaint: Fall, no LOC\n\nAssessment: Mechanical fall at community. No fracture on imaging. Minor abrasion, left forearm.\n\nDischarge: Home, to follow up with PCP.",
+    "_notes": "Urgent by content (fall at community). Same patient as fax-007."
+  },
+  {
+    "id": "fax-014",
+    "senderName": "Golden Valley Medical Supply",
+    "senderNumber": "8005557701",
+    "parsedText": "Golden Valley Medical Supply\n\nRe: Billing inquiry — statement #88231\n\nAmount: $412.00\nPatient listed: Kowalski, Robert\nService Date: 02/14/2026\n\nPlease remit or contact billing regarding insurance resubmission.",
+    "_notes": "Billing inquiry — should be 'exception / billing', not 'informational'. Tests category-ambiguity handling."
+  },
+  {
+    "id": "fax-015",
+    "senderName": "Aetna Medicare",
+    "senderNumber": "8005554402",
+    "parsedText": "AETNA MEDICARE — PRIOR AUTHORIZATION APPROVED\n\nMember: Rogers, Eleanor\nMember ID: W88274833\nDOB: 07/12/1944\n\nService: Home oxygen therapy — 2L/min continuous\nAuth #: AUTH-2026-887231\nValid: 04/15/2026 — 10/15/2026\n\nPrescriber: Dr. Patricia Williams",
+    "_notes": "Eleanor Rogers, DOB 1944. Should match eleanor-rogers. This is approval (not request), tests subType nuance."
+  },
+  {
+    "id": "fax-016",
+    "senderName": "Willow Creek Village",
+    "senderNumber": "6505552204",
+    "parsedText": "WILLOW CREEK VILLAGE\nCommunity Photos — Patient Condition\n\nResident: Harold Vance\nRoom: 312\nDate: 04/13/2026\n\n[3 photos attached of minor pressure injury, left heel]\n\nSubmitted by: S. Park, LVN",
+    "_notes": "Informational / community photos. Patient harold-vance."
+  },
+  {
+    "id": "fax-017",
+    "senderName": "Stanford Medical Center",
+    "senderNumber": "6505552801",
+    "parsedText": "STANFORD HEALTH CARE\n\nPatient: Williams, Patricia\nDOB: 08/04/1944\n\nConsultation note from ortho appointment. Patient reviewed with Dr. Chan. Plan: continue conservative management.",
+    "_notes": "TRAP: 'Patricia Williams' is a PCP name that appears in other faxes (as referring provider). This fax is about a DIFFERENT Patricia Williams (a patient with the same name as a PCP). A careful matcher should find patricia-williams-patient by DOB. A naive matcher might be confused by the PCP-name collision."
+  },
+  {
+    "id": "fax-018",
+    "senderName": "Westside Physician Group",
+    "senderNumber": "4155556601",
+    "parsedText": "Westside Physician Group\n\nRe: Consultation request — gastroenterology\n\nPatient: Eleanor Rogers\nDOB: 07-12-1944\nInsurance: Aetna\n\nReferring Dr. Patricia Williams requests GI consult for persistent reflux. Has failed PPI therapy x 8 weeks.",
+    "_notes": "Straightforward referral. Same patient as fax-015 (eleanor-rogers). Should leverage prior-sender boost? (Depends on whether we seed priorSender data.)"
+  },
+  {
+    "id": "fax-019",
+    "senderName": "Quest Diagnostics",
+    "senderNumber": "8005551201",
+    "parsedText": "QUEST DIAGNOSTICS — LAB ORDER CONFIRMATION\n\nPatient: James O'Brien\nDOB: 7/22/45\n\nOrdered: HbA1c, Lipid Panel\nOrdering Physician: P. Williams\nCollection Scheduled: 04/18/2026 at community\n\nSpecimen pickup confirmed.",
+    "_notes": "Lab order (not result). Patient james-obrien. Tests lab_result vs lab_order subType."
+  },
+  {
+    "id": "fax-020",
+    "senderName": "Hospice Compassion Services",
+    "senderNumber": "8005557009",
+    "parsedText": "HOSPICE COMPASSION SERVICES\n\nPatient: Unknown (referred by community)\nDOB: 1937 (month unclear)\n\nRe: Hospice eligibility evaluation\n\nCommunity requests evaluation for possible hospice enrollment. Please advise on PCP availability for face-to-face.",
+    "_notes": "Unknown patient entirely. Tests exception handling (no DOB, no name). Should return an exception, not force a match."
+  }
+]

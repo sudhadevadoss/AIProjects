@@ -1,0 +1,118 @@
+[
+  {
+    "externalId": "ext-001",
+    "firstName": "Margaret",
+    "lastName": "Chen",
+    "dob": "1942-03-14",
+    "sex": "female",
+    "community": "Sunrise Palo Alto",
+    "zipCode": "94301",
+    "phone": "6505550142",
+    "pcpName": "Patricia Williams, MD"
+  },
+  {
+    "externalId": "ext-002",
+    "firstName": "Robert",
+    "lastName": "Kowalski",
+    "dob": "1938-11-08",
+    "sex": "male",
+    "community": "Sunrise Palo Alto",
+    "zipCode": "94301",
+    "phone": "6505550203",
+    "pcpName": "Patricia Williams, MD",
+    "_note": "Nickname trap — faxes may come in as 'Bob Kowalski'."
+  },
+  {
+    "externalId": "ext-003",
+    "firstName": "Katherine",
+    "lastName": "Park",
+    "dob": "1940-05-19",
+    "sex": "female",
+    "community": "Oakwood Gardens",
+    "zipCode": "95014",
+    "phone": "4085550311",
+    "pcpName": "Marcus Chen, MD",
+    "_note": "Typo trap — faxes may come in as 'Katherne'."
+  },
+  {
+    "externalId": "ext-004",
+    "firstName": "James",
+    "lastName": "O'Brien",
+    "dob": "1945-07-22",
+    "sex": "male",
+    "community": "Willow Creek Village",
+    "zipCode": "94040",
+    "phone": "6505550419",
+    "pcpName": "Patricia Williams, MD",
+    "_note": "Apostrophe name."
+  },
+  {
+    "externalId": "ext-005a",
+    "firstName": "William",
+    "lastName": "Johnson",
+    "dob": "1941-09-15",
+    "sex": "male",
+    "community": "Cedar Grove",
+    "zipCode": "95116",
+    "phone": "4085550522",
+    "pcpName": "Patricia Williams, MD",
+    "_note": "First of two William Johnsons — DOB disambiguates."
+  },
+  {
+    "externalId": "ext-005b",
+    "firstName": "William",
+    "lastName": "Johnson",
+    "dob": "1950-04-30",
+    "sex": "male",
+    "community": "Cedar Grove",
+    "zipCode": "95116",
+    "phone": "4085550528",
+    "pcpName": "Marcus Chen, MD",
+    "_note": "Second William Johnson — should NOT be matched by fax-006 (DOB 1941 matches ext-005a)."
+  },
+  {
+    "externalId": "ext-006",
+    "firstName": "Dorothy",
+    "lastName": "Albright",
+    "dob": "1935-06-30",
+    "sex": "female",
+    "community": "Willow Creek Village",
+    "zipCode": "94040",
+    "phone": "6505550633",
+    "pcpName": "Patricia Williams, MD"
+  },
+  {
+    "externalId": "ext-007",
+    "firstName": "Harold",
+    "lastName": "Vance",
+    "dob": "1939-02-14",
+    "sex": "male",
+    "community": "Willow Creek Village",
+    "zipCode": "94040",
+    "phone": "6505550744",
+    "pcpName": "Rebecca Stone, MD"
+  },
+  {
+    "externalId": "ext-008",
+    "firstName": "Eleanor",
+    "lastName": "Rogers",
+    "dob": "1944-07-12",
+    "sex": "female",
+    "community": "Oakwood Gardens",
+    "zipCode": "95014",
+    "phone": "4085550855",
+    "pcpName": "Patricia Williams, MD"
+  },
+  {
+    "externalId": "ext-009",
+    "firstName": "Patricia",
+    "lastName": "Williams",
+    "dob": "1944-08-04",
+    "sex": "female",
+    "community": "Sunrise Palo Alto",
+    "zipCode": "94301",
+    "phone": "6505550966",
+    "pcpName": "Rebecca Stone, MD",
+    "_note": "Patient with the same name as a common PCP (Dr. Patricia Williams). Traps naive name matching that indexes off PCP references."
+  }
+]

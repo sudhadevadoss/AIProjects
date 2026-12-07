@@ -1,0 +1,77 @@
+// Simplified schema for the interview exercise.
+// Real production schema has more fields (Elation IDs, CCM logging, auto-file audit, etc.)
+// — we've stripped it down to what's relevant for reading the prototype and proposing the production design.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Patients ───
+// In production this data lives in a separate staging DB and is queried via a gateway service.
+// For the exercise it's local.
+
+model Patient {
+  id         String  @id @default(uuid())
+  externalId String  @unique // ID in external EHR
+  firstName  String
+  lastName   String
+  dob        String  // ISO date "YYYY-MM-DD"
+  sex        String? // "male" | "female"
+  community  String? // senior living community name
+  zipCode    String?
+  phone      String?
+  pcpName    String?
+
+  faxes Fax[]
+
+  @@index([lastName, firstName])
+  @@index([dob])
+}
+
+// ─── Faxes ───
+
+model Fax {
+  id String @id @default(uuid())
+
+  // Source
+  senderName   String?
+  senderNumber String?
+  receivedAt   DateTime @default(now())
+  pageCount    Int?
+
+  // Raw parsed content — in production this is the output of OCR on the PDF.
+  parsedText String
+
+  // Processing state
+  status String @default("received") // "received" | "processing" | "ready" | "filed" | "exception"
+
+  // AI extraction results (populated by classifier)
+  aiExtractionRaw String? // full JSON response
+  aiConfidence    Float?
+  aiModel         String?
+
+  // Classification outcome
+  category    String? // "lab_result" | "referral" | "prior_auth" | "informational" | "other"
+  subType     String?
+  isUrgent    Boolean @default(false)
+
+  // Patient match
+  patientId        String?
+  patient          Patient? @relation(fields: [patientId], references: [id])
+  matchScore       Int?
+  matchBreakdown   String? // JSON per-field breakdown
+
+  // Exception handling
+  exceptionCategory String? // "unknown_patient" | "low_confidence" | "unknown_category" | ...
+  exceptionNotes    String?
+
+  // Audit
+  filedAt    DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}

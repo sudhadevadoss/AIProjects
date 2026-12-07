@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "claudeforce": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/index.js"],
+      "env": {
+        "SF_AUTH_MODE": "cli",
+        "SF_ORG_ALIAS": "claudeforce"
+      }
+    }
+  }
+}

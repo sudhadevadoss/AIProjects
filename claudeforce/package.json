@@ -1,0 +1,33 @@
+{
+  "name": "claudeforce",
+  "version": "0.2.0",
+  "description": "Claudeforce – Sales Rep Command Center as an MCP server. Claude calls these tools; the tools make headless Salesforce REST API calls.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "claudeforce-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "seed": "tsx scripts/seed.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "ui": "node dist/web.js",
+    "dev:ui": "tsx src/web.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^16.4.5",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

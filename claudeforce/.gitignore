@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.sf/
+.sfdx/
+.vscode/
+.DS_Store
+*.log
